@@ -32,3 +32,4 @@ class Ejemplo1Test {
         assertEquals("NO", ejemplo1.esAdmitido(porcentaje));
     }
 }
+

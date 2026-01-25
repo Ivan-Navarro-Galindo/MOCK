@@ -1,4 +1,6 @@
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -26,5 +28,24 @@ class Ejemplo2Test {
 
     }
 
+    @ParameterizedTest
+    @CsvSource({
+            "apto , SI",
+    })
+    void admitido(String apto){assertEquals("SI", ejemplo2.esAdmitido(apto));}
+
+    @ParameterizedTest
+    @CsvSource({
+            "no apto, NO",
+    })
+    void noAdmitido(String apto){assertEquals("NO", ejemplo2.esAdmitido(apto));}
+
+
+    @Test
+    void error(){
+        assertThrows(IllegalArgumentException.class, () ->{
+            ejemplo2.esAdmitido("otro");
+        });
+    }
 
 }
